@@ -1018,7 +1018,7 @@ if (
 
     http.createServer(handler).listen(
         PORT,
-        "127.0.0.1",
+        "0.0.0.0",
         () => {
             console.log("Healzo AI Assistant running");
             console.log("Activation API enabled");
