@@ -1,0 +1,16 @@
+{
+  "name": "Healzoe-carebot",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test.mjs && node ui-test.cjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "5.6.205"
+  }
+}

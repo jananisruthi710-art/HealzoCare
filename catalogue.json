@@ -1,0 +1,15 @@
+{
+  "corporates":["Tata 1mg","Zoho","TCS","VigilixHub","Infosys"],
+  "packages":[
+    {"id":"basic","name":"Basic Health Checkup","description":"Sample preventive screening package. Final tests and eligibility must be configured by ZoroCare."},
+    {"id":"comprehensive","name":"Comprehensive Health Checkup","description":"Sample expanded corporate health screening package."},
+    {"id":"executive","name":"Executive Health Checkup","description":"Sample executive wellness screening package."},
+    {"id":"women","name":"Women's Wellness Checkup","description":"Sample wellness consultation and screening package."},
+    {"id":"custom","name":"Custom Corporate Health Package","description":"Sample configurable corporate package; contact operations for final scope."}
+  ],
+  "carePrograms":[
+    {"id":"mental","name":"Mental Wellness","options":[{"id":"stress","name":"Stress Management Support","description":"Request a general stress-management support session."},{"id":"counselling","name":"Counselling Session","description":"Request an appointment with an appropriately qualified professional."},{"id":"mindfulness","name":"Mindfulness & Relaxation","description":"General guided wellbeing session."},{"id":"sleep","name":"Sleep Wellness Support","description":"Request general sleep-wellbeing support."}]},
+    {"id":"lifestyle","name":"Lifestyle & Wellness","options":[{"id":"yoga","name":"Yoga Session","description":"General workplace wellbeing session."},{"id":"nutrition","name":"Nutrition Consultation","description":"Request a consultation with an appropriately qualified nutrition professional."},{"id":"fitness","name":"Fitness & Movement","description":"General movement and wellbeing programme."}]},
+    {"id":"chronic","name":"Chronic Care Support","options":[{"id":"diabetes","name":"Diabetes Care Support","description":"Request a care-team consultation. No treatment or diagnosis is provided by the chatbot."},{"id":"cardiac","name":"Heart Health Support","description":"Request care-team guidance."}]}
+  ]
+}

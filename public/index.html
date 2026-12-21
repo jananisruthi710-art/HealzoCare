@@ -1,0 +1,3172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healzo AI Assistant</title>
+
+<style>
+:root {
+    --purple: #7415ce;
+    --purple-dark: #5810a8;
+    --purple-light: #f2e9fc;
+    --orange: #ff7417;
+    --background: #f8f7fc;
+    --text: #21192f;
+    --muted: #81778e;
+    --border: #e6dfee;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+}
+
+/* WEBSITE */
+
+.site-header {
+    background: white;
+    padding: 20px 5%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.brand span {
+    color: var(--orange);
+}
+
+.site-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.workspace {
+    max-width: 1400px;
+    margin: auto;
+    padding: 40px 5%;
+}
+
+.hero {
+    background: linear-gradient(120deg, white, #f2e7ff);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 50px;
+}
+
+.eyebrow {
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 18px 0;
+}
+
+.hero p {
+    max-width: 650px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.hero-button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    padding: 14px 22px;
+    font-weight: 600;
+}
+
+.hero-button:hover {
+    background: var(--purple-dark);
+}
+
+.section-title {
+    margin-top: 35px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.dashboard-card {
+    padding: 23px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-align: left;
+    color: var(--text);
+}
+
+.dashboard-card:hover {
+    border-color: var(--purple);
+    background: #fcf9ff;
+}
+
+.dashboard-card h3 {
+    margin: 15px 0 8px;
+}
+
+.dashboard-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.card-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--purple-light);
+    color: var(--purple);
+    font-size: 23px;
+}
+
+.demo-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 25px;
+    line-height: 1.6;
+}
+
+/* CHATBOT LAUNCHER */
+
+.launcher {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    background: linear-gradient(135deg, #6510c1, #8b24e5);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    box-shadow: 0 8px 30px #6d18c340;
+    z-index: 1001;
+}
+
+.launcher svg {
+    height: 25px;
+    width: 25px;
+}
+
+.launcher:hover {
+    transform: translateY(-2px);
+}
+
+/* CHATBOT WINDOW */
+
+.widget {
+    position: fixed;
+    right: 24px;
+    bottom: 90px;
+    width: 445px;
+    height: min(690px, calc(100dvh - 115px));
+    background: white;
+    border: 1px solid #e2d7ee;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 75px #32125225;
+    z-index: 1000;
+}
+
+.toolbar {
+    background: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 13px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.header-icon {
+    background: linear-gradient(140deg, #8e28e8, #6210b7);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.header-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.toolbar-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.toolbar-title h2 {
+    font-size: 17px;
+    margin: 0 0 5px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.online-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #1db98b;
+}
+
+.tool-button {
+    border: none;
+    background: transparent;
+    color: #81738f;
+    width: 29px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 21px;
+}
+
+.tool-button:hover {
+    background: var(--purple-light);
+    color: var(--purple);
+}
+
+.header-accent {
+    height: 3px;
+    flex-shrink: 0;
+    background: linear-gradient(90deg, var(--purple), #b967e7, var(--orange));
+}
+
+/* CHAT MESSAGES */
+
+.chat-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 15px;
+    background: #faf9fd;
+    scrollbar-width: thin;
+    scrollbar-color: #d3bde8 transparent;
+}
+
+.chat-date {
+    text-align: center;
+    font-size: 10px;
+    color: #9a90a4;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.message {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 12px 0;
+}
+
+.avatar {
+    background: var(--purple-light);
+    color: var(--purple);
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.avatar svg {
+    width: 18px;
+    height: 18px;
+}
+
+.bubble {
+    background: #f3edf9;
+    border: 1px solid #e8def3;
+    padding: 12px 13px;
+    font-size: 13px;
+    line-height: 1.7;
+    border-radius: 5px 14px 14px 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-width: calc(100% - 38px);
+}
+
+.user {
+    justify-content: flex-end;
+}
+
+.user .bubble {
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 14px 5px 14px 14px;
+}
+
+/* CHAT OPTIONS */
+
+.controls {
+    margin-left: 38px;
+    display: grid;
+    gap: 9px;
+    min-width: 0;
+}
+
+.options {
+    display: grid;
+    gap: 8px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 55px;
+    padding: 12px;
+    border: 1px solid #e5daef;
+    background: white;
+    border-radius: 11px;
+    text-align: left;
+}
+
+.option:hover {
+    background: #f5edff;
+    border-color: #a66de1;
+}
+
+.option-icon {
+    color: var(--purple);
+    background: var(--purple-light);
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 19px;
+}
+
+.option-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.option strong {
+    display: block;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.option small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.arrow {
+    color: var(--purple);
+    font-size: 20px;
+}
+
+.primary, .secondary {
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--purple);
+}
+
+.primary {
+    color: white;
+    background: var(--purple);
+}
+
+.primary:hover {
+    background: var(--purple-dark);
+}
+
+.secondary {
+    color: var(--purple);
+    background: #f6effd;
+    border-color: #e0cff3;
+}
+
+.secondary:hover {
+    background: #eadcfb;
+}
+
+.back {
+    color: var(--purple);
+    border: none;
+    background: transparent;
+    text-align: left;
+    font-size: 12px;
+    padding: 7px 0;
+    font-weight: 600;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* UPLOAD PANEL */
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+    min-width: 0;
+}
+
+.panel h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+
+.panel p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.upload {
+    background: #fcf9ff;
+    border: 1px dashed #cbb4e5;
+    padding: 20px 12px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.upload input {
+    width: 100%;
+    padding: 8px;
+    margin: 13px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 11px;
+    background: white;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* DUPLICATE CHECK */
+
+.duplicate-status {
+    margin: 12px 0 12px 38px;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.duplicate-status.warn {
+    background: #fff2ea;
+    border: 1px solid #f1d0ba;
+    color: #984b1c;
+}
+
+.duplicate-status.clean {
+    background: #edf9f1;
+    border: 1px solid #c6e8d2;
+    color: #18723c;
+}
+
+.report-panel {
+    margin: 12px 0 12px 38px;
+}
+
+.table-wrap {
+    overflow: auto;
+    max-height: 270px;
+    margin: 10px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #eeeeee;
+}
+
+th {
+    background: #f2e9fc;
+    white-space: nowrap;
+    color: #50316d;
+}
+
+td {
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+td:last-child {
+    min-width: 100px;
+}
+
+/* ACTIVATION BUTTONS */
+
+.activation-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.activation-actions button {
+    min-height: 44px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ACTIVATION SUCCESS */
+
+.activation-success {
+    background: #edf9f1;
+    border: 1px solid #c6e8d2;
+    border-radius: 14px;
+    padding: 22px 16px;
+    margin: 12px 0 12px 38px;
+    text-align: center;
+}
+
+.success-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #d5f1df;
+    color: #16834b;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 auto 14px;
+}
+
+.activation-success h3 {
+    color: #16834b;
+    font-size: 18px;
+    margin: 0 0 15px;
+}
+
+.activation-success p {
+    color: #356348;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.success-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    font-size: 13px;
+    color: #356348;
+    text-align: left;
+    border-bottom: 1px solid #d5eadc;
+}
+
+.active-status {
+    display: inline-block;
+    background: #d5f1df;
+    color: #16834b;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 14px;
+}
+
+/* CHAT INPUT */
+
+.footer {
+    padding: 12px;
+    background: white;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.composer {
+    display: flex;
+    align-items: center;
+    border: 1px solid #e1d6ed;
+    padding: 6px;
+    border-radius: 12px;
+    gap: 6px;
+}
+
+.composer input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 9px 3px;
+    font-size: 12px;
+    background: transparent;
+}
+
+.attach {
+    background: transparent;
+    color: var(--purple);
+    border: none;
+    width: 30px;
+    font-size: 20px;
+}
+
+.send {
+    display: grid;
+    place-items: center;
+    height: 35px;
+    width: 35px;
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 9px;
+}
+
+.send svg {
+    width: 19px;
+    height: 19px;
+}
+
+.footnote {
+    text-align: center;
+    font-size: 10px;
+    margin-top: 9px;
+    color: var(--muted);
+}
+
+.footnote strong {
+    color: var(--purple);
+}
+
+.busy {
+    color: var(--purple);
+    font-size: 11px;
+    margin-left: 38px;
+}
+
+@media (max-width: 600px) {
+    .workspace {
+        padding: 20px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .widget {
+        right: 8px;
+        bottom: 76px;
+        width: calc(100vw - 16px);
+        height: calc(100dvh - 88px);
+        max-height: 690px;
+    }
+
+    .launcher {
+        right: 12px;
+        bottom: 12px;
+        padding: 12px 17px;
+    }
+
+    .site-label {
+        display: none;
+    }
+
+    .toolbar-title h2 {
+        font-size: 15px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<header class="site-header">
+    <div class="brand">Healzo<span>Care</span></div>
+    <div class="site-label">Corporate Healthcare Workspace</div>
+</header>
+
+<main class="workspace">
+
+    <section class="hero">
+
+        <div class="eyebrow">CORPORATE HEALTHCARE</div>
+
+        <h1>Good care starts here.</h1>
+
+        <p>
+            Manage employee onboarding, explore health packages
+            and coordinate workplace wellness with Healzo AI Assistant.
+        </p>
+
+        <button class="hero-button" id="heroOpen">
+            Open AI Assistant →
+        </button>
+
+    </section>
+
+    <h2 class="section-title">Healthcare Workspace</h2>
+
+    <div class="dashboard-cards">
+
+        <button class="dashboard-card" id="navUpload">
+            <span class="card-icon">↑</span>
+            <h3>Employee Onboarding</h3>
+            <p>Upload, review and activate employee records.</p>
+        </button>
+
+        <button class="dashboard-card" id="navPackages">
+            <span class="card-icon">+</span>
+            <h3>Health Packages</h3>
+            <p>Explore corporate preventive health checkups.</p>
+        </button>
+
+        <button class="dashboard-card" id="navPrograms">
+            <span class="card-icon">♡</span>
+            <h3>Care Programs</h3>
+            <p>Mental wellness, lifestyle and healthcare support.</p>
+        </button>
+
+    </div>
+
+    <p class="demo-note">
+        Local demonstration workspace. Use synthetic employee records only.
+        Activations and assignments are saved locally.
+        Live Healzo accounts are not connected.
+    </p>
+
+</main>
+
+<section class="widget" id="widget" hidden>
+
+    <header class="toolbar">
+
+        <div class="header-icon" id="headerIcon"></div>
+
+        <div class="toolbar-title">
+
+            <h2>Healzo AI Assistant</h2>
+
+            <div class="subtitle">
+                <span class="online-dot"></span>
+                Your Healthcare Companion
+            </div>
+
+        </div>
+
+        <button class="tool-button" id="newChat" title="New conversation">
+            +
+        </button>
+
+        <button class="tool-button" id="minimize" title="Minimize">
+            −
+        </button>
+
+        <button class="tool-button" id="close" title="Close">
+            ×
+        </button>
+
+    </header>
+
+    <div class="header-accent"></div>
+
+    <div class="chat-body" id="scroll">
+
+        <div class="chat-date">
+            TODAY · HEALZO ASSISTANT
+        </div>
+
+        <div id="messages" role="log" aria-live="polite"></div>
+
+        <div id="controls" class="controls"></div>
+
+        <p id="busy" class="busy" hidden>
+            Processing your request...
+        </p>
+
+    </div>
+
+    <footer class="footer">
+
+        <form id="composer" class="composer">
+
+            <button type="button"
+                    id="attach"
+                    class="attach"
+                    title="Upload employee PDF">
+                📎
+            </button>
+
+            <input id="query"
+                   placeholder="Ask Healzo anything..."
+                   autocomplete="off">
+
+            <button type="submit" class="send" title="Send message">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                    <path d="m22 2-7 20-4-9-9-4 20-7ZM11 13l11-11"/>
+
+                </svg>
+
+            </button>
+
+        </form>
+
+        <div class="footnote">
+            Powered by <strong>Healzo AI</strong> · Local test
+        </div>
+
+    </footer>
+
+</section>
+
+<button class="launcher" id="launcher">
+
+    <span id="launcherIcon"></span>
+
+    <span id="launchLabel">Ask Healzo AI</span>
+
+</button>
+
+<script>
+
+const csrf = "__CAREBOT_CSRF__";
+
+const $ = id => document.getElementById(id);
+
+let catalog;
+
+let ctx = {};
+
+let step = "home";
+
+let busy = false;
+
+
+// BASIC HELPERS
+
+function el(tag, text = "", className = "") {
+    const element = document.createElement(tag);
+    element.textContent = text;
+
+    if (className) {
+        element.className = className;
+    }
+
+    return element;
+}
+
+
+// BOT ICON WITHOUT TEMPLATE LITERALS
+
+function botIcon() {
+
+    const svg = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "svg"
+    );
+
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.8");
+    svg.setAttribute("stroke-linecap", "round");
+
+    const rect = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "rect"
+    );
+
+    rect.setAttribute("x", "4");
+    rect.setAttribute("y", "7");
+    rect.setAttribute("width", "16");
+    rect.setAttribute("height", "13");
+    rect.setAttribute("rx", "4");
+
+    const path = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "path"
+    );
+
+    path.setAttribute(
+        "d",
+        "M12 3v4 M9 13h.01 M15 13h.01 M9 17h6"
+    );
+
+    svg.append(rect, path);
+
+    return svg;
+}
+
+$("headerIcon").append(botIcon());
+$("launcherIcon").append(botIcon());
+
+function scroll() {
+    requestAnimationFrame(() => {
+        $("scroll").scrollTop = $("scroll").scrollHeight;
+    });
+}
+
+function clear() {
+    $("controls").replaceChildren();
+}
+
+function say(message, who = "bot") {
+
+    const row = el(
+        "div",
+        "",
+        "message" + (who === "user" ? " user" : "")
+    );
+
+    if (who !== "user") {
+
+        const avatar = el("div", "", "avatar");
+
+        avatar.append(botIcon());
+
+        row.append(avatar);
+    }
+
+    row.append(el("div", message, "bubble"));
+
+    $("messages").append(row);
+
+    scroll();
+}
+
+async function action(fn) {
+
+    if (busy) return;
+
+    busy = true;
+
+    $("busy").hidden = false;
+
+    try {
+
+        await fn();
+
+    } catch (error) {
+
+        say(
+            error.message ||
+            "Something went wrong. Please try again."
+        );
+
+    } finally {
+
+        busy = false;
+
+        $("busy").hidden = true;
+
+        scroll();
+    }
+}
+
+function btn(label, fn, className = "secondary") {
+
+    const button = el("button", label, className);
+
+    button.type = "button";
+
+    button.onclick = () => action(fn);
+
+    return button;
+}
+
+function choices(items) {
+
+    const container = el("div", "", "options");
+
+    items.forEach(item => {
+
+        const button = el("button", "", "option");
+
+        button.type = "button";
+
+        const content = el("div", "", "option-content");
+
+        content.append(el("strong", item.name));
+
+        if (item.desc) {
+            content.append(el("small", item.desc));
+        }
+
+        button.append(
+            el("span", item.icon || "→", "option-icon"),
+            content,
+            el("span", "›", "arrow")
+        );
+
+        button.onclick = () => action(async () => {
+
+            say(item.name, "user");
+
+            await item.onClick();
+        });
+
+        container.append(button);
+    });
+
+    $("controls").append(container);
+
+    scroll();
+}
+
+async function api(url, method = "GET", body) {
+
+    const response = await fetch(url, {
+
+        method,
+
+        headers: {
+            "X-CareBot-Session": csrf,
+
+            ...(body ? {
+                "Content-Type": "application/json"
+            } : {})
+        },
+
+        ...(body ? {
+            body: JSON.stringify(body)
+        } : {})
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw Error(result.error || "Request failed.");
+    }
+
+    return result;
+}
+
+
+// TABLE GENERATOR
+
+function table(headers, records) {
+
+    const wrapper = el("div", "", "table-wrap");
+
+    const element = el("table");
+
+    const head = el("thead");
+
+    const headerRow = el("tr");
+
+    headers.forEach(header => {
+
+        headerRow.append(el("th", header));
+    });
+
+    head.append(headerRow);
+
+    element.append(head);
+
+    const body = el("tbody");
+
+    records.forEach(record => {
+
+        const row = el("tr");
+
+        record.forEach(value => {
+
+            row.append(
+                el("td", String(value ?? ""))
+            );
+        });
+
+        body.append(row);
+    });
+
+    element.append(body);
+
+    wrapper.append(element);
+
+    return wrapper;
+}
+
+
+// MAIN MENU
+
+function home(reset = false) {
+
+    ctx = {};
+
+    step = "home";
+
+    if (reset) {
+        $("messages").replaceChildren();
+    }
+
+    clear();
+
+    say(
+        "Hello! Welcome to Healzo.\n\n" +
+        "How can I help you today?"
+    );
+
+    choices([
+
+        {
+            icon: "↑",
+            name: "Employee Onboarding",
+            desc: "Upload employee PDF and activate members",
+            onClick: () => startUpload()
+        },
+
+        {
+            icon: "+",
+            name: "Health Packages",
+            desc: "Explore corporate health checkups",
+            onClick: () => packages(false)
+        },
+
+        {
+            icon: "♡",
+            name: "Care Programs",
+            desc: "Mental wellness and lifestyle support",
+            onClick: () => programs(false)
+        },
+
+        {
+            icon: "▤",
+            name: "Assignment History",
+            desc: "View activations and healthcare assignments",
+            onClick: history
+        }
+
+    ]);
+}
+
+function backHome() {
+
+    $("controls").append(
+        btn("← Main menu", () => home(), "back")
+    );
+}
+
+
+// UPLOAD EMPLOYEE PDF
+
+function startUpload(service = null, kind = "package") {
+
+    ctx = { service, kind };
+
+    step = "upload";
+
+    clear();
+
+    say(
+        service
+            ? "Please upload the employee PDF for " + service.name + "."
+            : "Please upload your employee PDF."
+    );
+
+    const panel = el("div", "", "panel");
+
+    const upload = el("div", "", "upload");
+
+    upload.append(
+        el("h3", "Select Employee PDF"),
+        el("p", "PDF only · Maximum 5 MB")
+    );
+
+    const input = document.createElement("input");
+
+    input.type = "file";
+
+    input.accept = ".pdf,application/pdf";
+
+    upload.append(input);
+
+    upload.append(
+
+        btn("Upload PDF", async () => {
+
+            const file = input.files[0];
+
+            if (!file) {
+                throw Error("Please select a PDF.");
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                throw Error("PDF must be under 5 MB.");
+            }
+
+            say("Uploaded " + file.name, "user");
+
+            const bytes = new Uint8Array(
+                await file.arrayBuffer()
+            );
+
+            let binary = "";
+
+            for (let i = 0; i < bytes.length; i += 8192) {
+
+                binary += String.fromCharCode(
+                    ...bytes.subarray(i, i + 8192)
+                );
+            }
+
+            const result = await api(
+                "/api/upload",
+                "POST",
+                { base64: btoa(binary) }
+            );
+
+            preview(result);
+
+        }, "primary")
+    );
+
+    panel.append(upload);
+
+    const row = el("div", "", "row");
+
+    row.style.marginTop = "12px";
+
+    row.append(
+
+        btn("Use sample employee PDF", async () => {
+
+            say("Use sample employee PDF", "user");
+
+            preview(
+                await api("/api/sample", "POST", {})
+            );
+        }),
+
+        btn("Download sample PDF", async () => {
+
+            const response = await fetch(
+                "/api/sample.pdf",
+                {
+                    headers: {
+                        "X-CareBot-Session": csrf
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw Error("Unable to download sample PDF.");
+            }
+
+            downloadBlob(
+                await response.blob(),
+                "sample_employee_list.pdf"
+            );
+        })
+    );
+
+    panel.append(
+        row,
+        el(
+            "p",
+            "Use a text-based PDF containing Employee ID and Name. Scanned PDFs require OCR.",
+            "hint"
+        )
+    );
+
+    $("controls").append(panel);
+
+    backHome();
+}
+
+
+// PDF UPLOAD RESPONSE
+
+function preview(data) {
+
+    if (
+        !Array.isArray(data.employees) ||
+        !Array.isArray(data.duplicateDetails)
+    ) {
+
+        throw Error(
+            "Verification information missing. Please update server.mjs."
+        );
+    }
+
+    ctx.draft = data;
+
+    ctx.ids = data.employees.map(
+        employee => employee.employee_id
+    );
+
+    clear();
+
+    say(
+        "Employee PDF uploaded successfully.\n\n" +
+        "Employee records detected: " +
+        (data.employees.length + data.duplicateDetails.length)
+    );
+
+    chooseCorporate();
+}
+
+
+// CORPORATE SELECTION
+
+function chooseCorporate() {
+
+    step = "corporates";
+
+    clear();
+
+    say("Could you please choose your company?");
+
+    choices(
+
+        catalog.corporates.map(company => ({
+
+            icon: "▣",
+
+            name: company,
+
+            desc: "Corporate healthcare programme",
+
+            onClick: () => {
+
+                ctx.corporate = company;
+
+                reviewEmployees(ctx.draft);
+            }
+        }))
+    );
+
+    backHome();
+}
+
+
+// DUPLICATE CHECK
+
+function reviewEmployees(data) {
+
+    clear();
+
+    const duplicates = data.duplicateDetails || [];
+
+    const employees = data.employees || [];
+
+    const hasDuplicates = duplicates.length > 0;
+
+    ctx.draft = data;
+
+    ctx.ids = employees.map(
+        employee => employee.employee_id
+    );
+
+    const status = el(
+        "div",
+        "",
+        "duplicate-status " +
+        (hasDuplicates ? "warn" : "clean")
+    );
+
+    if (hasDuplicates) {
+
+        status.textContent =
+            "⚠ Duplicate Records Detected\n\n" +
+            "Corporate: " + ctx.corporate + "\n" +
+            "Total records: " +
+            (employees.length + duplicates.length) + "\n" +
+            "Duplicate records: " + duplicates.length + "\n" +
+            "Remaining employees: " + employees.length;
+
+        $("messages").append(status);
+
+        issueReport(
+            "Duplicate Employee Records",
+            duplicates
+        );
+
+        say(
+            "Please download the duplicate report " +
+            "to review the flagged employee records and reasons."
+        );
+
+    } else {
+
+        status.textContent =
+            "✓ Duplicate Check Completed\n\n" +
+            "Corporate: " + ctx.corporate + "\n" +
+            "Employee records: " + employees.length + "\n" +
+            "Duplicate records: 0\n\n" +
+            "No repeated employee IDs or names detected in the parsed PDF.";
+
+        $("messages").append(status);
+    }
+
+    const unreadable = (data.rejected || []).filter(
+        employee => !employee.employee_id
+    );
+
+    if (unreadable.length) {
+
+        say(
+            unreadable.length +
+            " unrecognized PDF lines were skipped. " +
+            "Please review the original document."
+        );
+    }
+
+    if (!employees.length) {
+
+        step = "duplicateReview";
+
+        say(
+            "No eligible employee records are available for activation. " +
+            "Please correct the PDF and upload it again."
+        );
+
+        $("controls").append(
+
+            btn(
+                "Upload another PDF",
+                () => startUpload(ctx.service, ctx.kind),
+                "primary"
+            )
+        );
+
+        return;
+    }
+
+    const panel = el("div", "", "panel report-panel");
+
+    panel.append(
+
+        el(
+            "h3",
+            hasDuplicates
+                ? "Remaining Employee Records"
+                : "Employee Records"
+        ),
+
+        table(
+            ["Employee ID", "Name"],
+
+            employees.map(employee => [
+                employee.employee_id,
+                employee.name
+            ])
+        )
+    );
+
+    $("messages").append(panel);
+
+    askActivation(hasDuplicates);
+}
+
+
+// DUPLICATE REPORT DISPLAY
+
+function issueReport(title, items) {
+
+    const company = ctx.corporate;
+
+    const panel = el("div", "", "panel report-panel");
+
+    panel.append(
+
+        el("h3", title),
+
+        table(
+            ["Line", "Employee ID", "Name", "Reason"],
+
+            items.map(employee => [
+
+                employee.line || "-",
+
+                employee.employee_id,
+
+                employee.name,
+
+                employee.reason
+            ])
+        ),
+
+        btn(
+            "Download Duplicate Report (PDF)",
+            () => downloadReport(company, title, items),
+            "primary"
+        )
+    );
+
+    $("messages").append(panel);
+}
+
+
+// DOWNLOAD FILE
+
+function downloadBlob(blob, filename) {
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download = filename;
+
+    document.body.append(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(
+        () => URL.revokeObjectURL(url),
+        30000
+    );
+}
+
+
+// GENERATE DUPLICATE REPORT PDF
+
+function createReportPDF(company, title, items) {
+
+    const W = 1000;
+
+    const H = 1414;
+
+    const margin = 64;
+
+    const images = [];
+
+    let canvas;
+
+    let g;
+
+    let y;
+
+    let pageNumber = 0;
+
+    function wrap(text, maxWidth) {
+
+        const lines = [];
+
+        let line = "";
+
+        for (const char of String(text ?? "")) {
+
+            if (char === "\n") {
+
+                lines.push(line);
+
+                line = "";
+
+                continue;
+            }
+
+            if (
+                line &&
+                g.measureText(line + char).width > maxWidth
+            ) {
+
+                lines.push(line.trim());
+
+                line = char;
+
+            } else {
+
+                line += char;
+            }
+        }
+
+        if (line || !lines.length) {
+            lines.push(line.trim());
+        }
+
+        return lines;
+    }
+
+    function startPage() {
+
+        pageNumber++;
+
+        canvas = document.createElement("canvas");
+
+        canvas.width = W;
+
+        canvas.height = H;
+
+        g = canvas.getContext("2d");
+
+        if (!g) {
+            throw Error("Unable to generate PDF.");
+        }
+
+        g.fillStyle = "#ffffff";
+
+        g.fillRect(0, 0, W, H);
+
+        g.fillStyle = "#7415ce";
+
+        g.fillRect(0, 0, W, 15);
+
+        g.font = "bold 40px Arial";
+
+        g.fillText(
+            "Healzo AI Assistant",
+            margin,
+            80
+        );
+
+        g.fillStyle = "#21192f";
+
+        g.font = "bold 29px Arial";
+
+        g.fillText(title, margin, 135);
+
+        g.font = "24px Arial";
+
+        g.fillText(
+            "Corporate: " + company,
+            margin,
+            185
+        );
+
+        g.fillText(
+            "Report date: " +
+            new Date().toLocaleDateString("en-IN"),
+            margin,
+            225
+        );
+
+        g.fillText(
+            "Flagged PDF records: " + items.length,
+            margin,
+            265
+        );
+
+        y = 305;
+    }
+
+    function finishPage() {
+
+        g.font = "20px Arial";
+
+        g.fillStyle = "#81778e";
+
+        g.fillText(
+            "Healzo AI - Local Verification Report",
+            margin,
+            H - 40
+        );
+
+        g.textAlign = "right";
+
+        g.fillText(
+            "Page " + pageNumber,
+            W - margin,
+            H - 40
+        );
+
+        g.textAlign = "left";
+
+        const image = canvas
+            .toDataURL("image/jpeg", 0.90)
+            .split(",")[1];
+
+        images.push(
+
+            Uint8Array.from(
+                atob(image),
+                char => char.charCodeAt(0)
+            )
+        );
+    }
+
+    startPage();
+
+    items.forEach((employee, index) => {
+
+        g.font = '24px Arial,"Noto Sans Tamil",sans-serif';
+
+        const lines = [
+
+            ...wrap(
+                (index + 1) + ". Employee ID: " +
+                employee.employee_id,
+                W - 2 * margin - 40
+            ),
+
+            ...wrap(
+                "Employee Name: " + employee.name,
+                W - 2 * margin - 40
+            ),
+
+            ...wrap(
+                "Reason: " + employee.reason,
+                W - 2 * margin - 40
+            ),
+
+            ...wrap(
+                "PDF line: " + (employee.line || "-"),
+                W - 2 * margin - 40
+            )
+        ];
+
+        let position = 0;
+
+        while (position < lines.length) {
+
+            if (y + 75 > H - 95) {
+
+                finishPage();
+
+                startPage();
+            }
+
+            const fit = Math.min(
+
+                lines.length - position,
+
+                Math.floor(
+                    (H - 95 - y - 30) / 32
+                )
+            );
+
+            if (fit < 1) {
+
+                finishPage();
+
+                startPage();
+
+                continue;
+            }
+
+            const height = fit * 32 + 30;
+
+            g.fillStyle = "#f7f0fc";
+
+            g.fillRect(
+                margin,
+                y,
+                W - 2 * margin,
+                height
+            );
+
+            g.fillStyle = "#21192f";
+
+            g.font = '24px Arial,"Noto Sans Tamil",sans-serif';
+
+            for (let i = 0; i < fit; i++) {
+
+                g.fillText(
+                    lines[position + i],
+                    margin + 20,
+                    y + 30 + i * 32
+                );
+            }
+
+            position += fit;
+
+            y += height + 15;
+        }
+    });
+
+    finishPage();
+
+    const encoder = new TextEncoder();
+
+    const chunks = [];
+
+    const offsets = [0];
+
+    let length = 0;
+
+    function push(value) {
+
+        const bytes =
+            typeof value === "string"
+                ? encoder.encode(value)
+                : value;
+
+        chunks.push(bytes);
+
+        length += bytes.length;
+    }
+
+    function object(id, parts) {
+
+        offsets[id] = length;
+
+        push(id + " 0 obj\n");
+
+        parts.forEach(push);
+
+        push("\nendobj\n");
+    }
+
+    push("%PDF-1.4\n");
+
+    const kids = images.map(
+        (_, index) => (3 + index * 3) + " 0 R"
+    ).join(" ");
+
+    object(1, [
+        "<< /Type /Catalog /Pages 2 0 R >>"
+    ]);
+
+    object(2, [
+
+        "<< /Type /Pages /Count " +
+
+        images.length +
+
+        " /Kids [" + kids + "] >>"
+    ]);
+
+    images.forEach((bytes, index) => {
+
+        const page = 3 + index * 3;
+
+        const image = page + 1;
+
+        const stream = page + 2;
+
+        object(page, [
+
+            "<< /Type /Page /Parent 2 0 R " +
+
+            "/MediaBox [0 0 595.28 841.89] " +
+
+            "/Resources << /XObject << /Im0 " +
+
+            image + " 0 R >> >> " +
+
+            "/Contents " + stream + " 0 R >>"
+        ]);
+
+        object(image, [
+
+            "<< /Type /XObject /Subtype /Image " +
+
+            "/Width " + W +
+
+            " /Height " + H +
+
+            " /ColorSpace /DeviceRGB " +
+
+            "/BitsPerComponent 8 /Filter /DCTDecode " +
+
+            "/Length " + bytes.length +
+
+            " >>\nstream\n",
+
+            bytes,
+
+            "\nendstream"
+        ]);
+
+        const command =
+            "q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+
+        object(stream, [
+
+            "<< /Length " +
+
+            encoder.encode(command).length +
+
+            " >>\nstream\n" +
+
+            command +
+
+            "\nendstream"
+        ]);
+    });
+
+    const xref = length;
+
+    push(
+
+        "xref\n0 " +
+
+        offsets.length +
+
+        "\n0000000000 65535 f \n"
+    );
+
+    for (let i = 1; i < offsets.length; i++) {
+
+        push(
+            String(offsets[i]).padStart(10, "0") +
+            " 00000 n \n"
+        );
+    }
+
+    push(
+
+        "trailer\n<< /Size " +
+
+        offsets.length +
+
+        " /Root 1 0 R >>\nstartxref\n" +
+
+        xref +
+
+        "\n%%EOF\n"
+    );
+
+    return new Blob(chunks, {
+
+        type: "application/pdf"
+    });
+}
+
+function downloadReport(company, title, items) {
+
+    const pdf = createReportPDF(
+        company,
+        title,
+        items
+    );
+
+    const filename =
+
+        "Healzo_Duplicate_Report_" +
+
+        company.replace(/[^a-zA-Z0-9_-]/g, "_") +
+
+        ".pdf";
+
+    downloadBlob(pdf, filename);
+}
+
+
+// ASK ACTIVATION
+
+function askActivation(hasDuplicates) {
+
+    clear();
+
+    if (hasDuplicates) {
+
+        step = "offerActivation";
+
+        say(
+            "Would you like to activate the remaining " +
+            ctx.ids.length +
+            " employees?"
+        );
+
+        choices([
+
+            {
+                icon: "✓",
+                name: "Yes",
+                onClick: activationReview
+            },
+
+            {
+                icon: "↶",
+                name: "Later",
+                onClick: askOtherServices
+            }
+
+        ]);
+
+    } else {
+
+        step = "activationReview";
+
+        say(
+            "All " + ctx.ids.length +
+            " employee records have passed the duplicate check.\n\n" +
+            "You may proceed with activation now or complete it later."
+        );
+
+        showActivationButtons();
+    }
+}
+
+
+// ACTIVATE OR LATER
+
+function showActivationButtons() {
+
+    const row = el(
+        "div",
+        "",
+        "activation-actions"
+    );
+
+    row.append(
+
+        btn(
+            "Activate",
+            activateEmployees,
+            "primary"
+        ),
+
+        btn(
+            "Later",
+            () => {
+
+                say("Later", "user");
+
+                say(
+                    "No activation changes have been made."
+                );
+
+                askOtherServices();
+            },
+            "secondary"
+        )
+    );
+
+    $("controls").append(row);
+}
+
+
+// CONFIRM REMAINING EMPLOYEES
+
+function activationReview() {
+
+    step = "activationReview";
+
+    clear();
+
+    say(
+        "Please confirm activation of " +
+        ctx.ids.length +
+        " eligible employee records for " +
+        ctx.corporate +
+        "."
+    );
+
+    showActivationButtons();
+}
+
+
+// PROFESSIONAL SUCCESS CARD
+
+function showActivationSuccess(result) {
+
+    const card = el(
+        "div",
+        "",
+        "activation-success"
+    );
+
+    card.append(
+
+        el("div", "✓", "success-icon"),
+
+        el("h3", "Activation Successful")
+    );
+
+    const details = [
+
+        ["Corporate", result.corporate || ctx.corporate],
+
+        ["Newly activated employees", result.activated],
+
+        ["Already active employees", result.alreadyActive || 0]
+    ];
+
+    details.forEach(([label, value]) => {
+
+        const row = el(
+            "div",
+            "",
+            "success-detail"
+        );
+
+        row.append(
+
+            el("span", label),
+
+            el("strong", String(value))
+        );
+
+        card.append(row);
+    });
+
+    card.append(
+
+        el(
+            "span",
+            "Active · Local Database",
+            "active-status"
+        )
+    );
+
+    $("messages").append(card);
+
+    say(
+        "Thank you! Employee activation has been completed " +
+        "successfully for " +
+        result.activated +
+        " employee(s)."
+    );
+}
+
+
+// EMPLOYEE ACTIVATION
+
+async function activateEmployees() {
+
+    if (step !== "activationReview") return;
+
+    say("Activate", "user");
+
+    let result;
+
+    try {
+
+        result = await api(
+
+            "/api/activate",
+
+            "POST",
+
+            {
+
+                draftId: ctx.draft.draftId,
+
+                corporate: ctx.corporate,
+
+                employeeIds: ctx.ids,
+
+                confirmed: true
+            }
+        );
+
+    } catch (error) {
+
+        if (error.message === "Not found") {
+
+            say(
+                "The activation service is currently unavailable. " +
+                "Please restart the updated Healzo server " +
+                "and upload your employee PDF again."
+            );
+
+        } else {
+
+            say(
+                error.message ||
+                "Activation could not be completed."
+            );
+        }
+
+        return;
+    }
+
+    clear();
+
+    const skipped = result.skipped || [];
+
+    if (result.activated > 0) {
+
+        showActivationSuccess(result);
+
+    } else if (result.alreadyActive > 0) {
+
+        const card = el(
+            "div",
+            "",
+            "activation-success"
+        );
+
+        card.append(
+
+            el("div", "✓", "success-icon"),
+
+            el("h3", "Membership Status Confirmed"),
+
+            el(
+                "p",
+                result.alreadyActive +
+                " employee(s) are already active."
+            ),
+
+            el(
+                "span",
+                "No additional accounts created",
+                "active-status"
+            )
+        );
+
+        $("messages").append(card);
+
+        say(
+            "Thank you! Existing active memberships have been confirmed."
+        );
+    }
+
+    if (skipped.length) {
+
+        const panel = el(
+            "div",
+            "",
+            "panel report-panel"
+        );
+
+        panel.append(
+
+            el(
+                "h3",
+                "Activation Records Requiring Review"
+            ),
+
+            table(
+
+                ["Employee ID", "Name", "Reason"],
+
+                skipped.map(employee => [
+
+                    employee.employee_id,
+
+                    employee.name,
+
+                    employee.reason
+                ])
+            )
+        );
+
+        $("messages").append(panel);
+
+        const blocked = new Set(
+
+            skipped.map(employee => employee.employee_id)
+        );
+
+        ctx.ids = ctx.ids.filter(
+            id => !blocked.has(id)
+        );
+    }
+
+    if (!result.activated && !result.alreadyActive) {
+
+        say("No employee activations were completed.");
+    }
+
+    if (!ctx.ids.length) {
+
+        finishServices();
+
+        return;
+    }
+
+    askOtherServices();
+}
+
+
+// OTHER HEALTHCARE SERVICES
+
+function askOtherServices() {
+
+    step = "offerOther";
+
+    clear();
+
+    say(
+        "Would you like to explore other healthcare services?"
+    );
+
+    choices([
+
+        {
+            icon: "✓",
+            name: "Yes",
+            onClick: otherServices
+        },
+
+        {
+            icon: "×",
+            name: "No",
+            onClick: finishServices
+        }
+
+    ]);
+}
+
+function otherServices() {
+
+    step = "otherServices";
+
+    clear();
+
+    say(
+        "Certainly! Please choose your preferred healthcare service."
+    );
+
+    const reuse = Boolean(
+        ctx.draft && ctx.ids?.length && ctx.corporate
+    );
+
+    choices([
+
+        {
+            icon: "+",
+            name: "Health Packages",
+            desc: "Corporate preventive health checkups",
+            onClick: () => packages(reuse)
+        },
+
+        ...catalog.carePrograms.map(program => ({
+
+            icon: "♡",
+
+            name: program.name,
+
+            desc:
+                program.options.length +
+                " available healthcare services",
+
+            onClick: () => category(
+                program,
+                reuse
+            )
+        }))
+
+    ]);
+
+    backHome();
+}
+
+
+// HEALTH PACKAGES
+
+function packages(reuse = false) {
+
+    step = "packages";
+
+    clear();
+
+    say(
+        "Here are our available health packages. " +
+        "Which one would you like to choose?"
+    );
+
+    choices(
+
+        catalog.packages.map(item => ({
+
+            icon: "+",
+
+            name: item.name,
+
+            desc: item.description,
+
+            onClick: () => detail(
+                item,
+                "package",
+                reuse
+            )
+        }))
+    );
+
+    backHome();
+}
+
+
+// CARE PROGRAMS
+
+function programs(reuse = false) {
+
+    step = "programs";
+
+    clear();
+
+    say(
+        "Which type of care program would you like to explore?"
+    );
+
+    choices(
+
+        catalog.carePrograms.map(program => ({
+
+            icon: "♡",
+
+            name: program.name,
+
+            desc:
+                program.options.length +
+                " available services",
+
+            onClick: () => category(
+                program,
+                reuse
+            )
+        }))
+    );
+
+    backHome();
+}
+
+
+// CARE PROGRAM CATEGORY
+
+function category(program, reuse = false) {
+
+    step = "programCategory";
+
+    clear();
+
+    say(
+        "Please choose a service from " +
+        program.name +
+        "."
+    );
+
+    choices(
+
+        program.options.map(item => ({
+
+            icon: "♡",
+
+            name: item.name,
+
+            desc: item.description,
+
+            onClick: () => detail(
+                item,
+                "program",
+                reuse
+            )
+        }))
+    );
+
+    $("controls").append(
+
+        btn(
+            "← All care programs",
+            () => programs(reuse),
+            "back"
+        )
+    );
+}
+
+
+// SERVICE DETAILS
+
+function detail(item, kind, reuse) {
+
+    step = "detail";
+
+    ctx.service = item;
+
+    ctx.kind = kind;
+
+    clear();
+
+    say(
+
+        item.name +
+
+        "\n\n" +
+
+        item.description +
+
+        "\n\nService eligibility and final scope must be confirmed by Healzo."
+    );
+
+    choices([
+
+        {
+            icon: "✓",
+
+            name: reuse
+                ? "Continue to Assignment Review"
+                : kind === "program"
+                    ? "Request Care Program"
+                    : "Assign Health Package",
+
+            desc: reuse
+                ? "Continue with the selected employee records"
+                : "Upload employee records",
+
+            onClick: () => {
+
+                if (reuse) {
+
+                    reviewAssignment();
+
+                } else {
+
+                    startUpload(item, kind);
+                }
+            }
+        },
+
+        {
+            icon: "↶",
+
+            name: "Choose Another Service",
+
+            onClick: () => {
+
+                if (kind === "package") {
+
+                    packages(reuse);
+
+                } else {
+
+                    programs(reuse);
+                }
+            }
+        }
+
+    ]);
+
+    backHome();
+}
+
+
+// REVIEW SERVICE ASSIGNMENT
+
+function reviewAssignment() {
+
+    step = "review";
+
+    clear();
+
+    say(
+        "Please review the healthcare service assignment."
+    );
+
+    const panel = el(
+        "div",
+        "",
+        "panel"
+    );
+
+    panel.append(
+
+        el("h3", "Assignment Summary"),
+
+        el("p", "Corporate: " + ctx.corporate),
+
+        el("p", "Service: " + ctx.service.name),
+
+        el("p", "Employees: " + ctx.ids.length),
+
+        el("p", "Status: Awaiting confirmation"),
+
+        el(
+            "p",
+            "This saves a local service assignment. " +
+            "It does not confirm a provider appointment."
+        )
+    );
+
+    const row = el(
+        "div",
+        "",
+        "activation-actions"
+    );
+
+    row.append(
+
+        btn(
+            "Yes, Assign",
+            confirmAssignment,
+            "primary"
+        ),
+
+        btn(
+            "Cancel",
+            () => {
+
+                say("Assignment cancelled.");
+
+                askOtherServices();
+            }
+        )
+    );
+
+    panel.append(row);
+
+    $("controls").append(panel);
+}
+
+
+// CONFIRM SERVICE ASSIGNMENT
+
+async function confirmAssignment() {
+
+    if (step !== "review") return;
+
+    say("Yes, Assign", "user");
+
+    const result = await api(
+
+        "/api/assign",
+
+        "POST",
+
+        {
+
+            draftId: ctx.draft.draftId,
+
+            corporate: ctx.corporate,
+
+            employeeIds: ctx.ids,
+
+            kind: ctx.kind,
+
+            serviceId: ctx.service.id,
+
+            confirmed: true
+        }
+    );
+
+    clear();
+
+    if (result.assigned > 0) {
+
+        const success = el(
+            "div",
+            "",
+            "activation-success"
+        );
+
+        success.append(
+
+            el("div", "✓", "success-icon"),
+
+            el("h3", "Healthcare Service Assigned"),
+
+            el("p", "Corporate: " + result.corporate),
+
+            el("p", "Service: " + result.service),
+
+            el(
+                "p",
+                "Employees assigned: " + result.assigned
+            ),
+
+            el(
+                "span",
+                "Saved Locally",
+                "active-status"
+            )
+        );
+
+        $("messages").append(success);
+
+    } else {
+
+        say("No new healthcare assignments were saved.");
+    }
+
+    if (result.duplicateDetails?.length) {
+
+        say(
+            "Some service assignments were skipped. " +
+            "These are assignment issues, not duplicate PDF records."
+        );
+
+        const panel = el(
+            "div",
+            "",
+            "panel report-panel"
+        );
+
+        panel.append(
+
+            el("h3", "Skipped Service Assignments"),
+
+            table(
+
+                ["Employee ID", "Name", "Reason"],
+
+                result.duplicateDetails.map(item => [
+
+                    item.employee_id,
+
+                    item.name,
+
+                    item.reason
+                ])
+            )
+        );
+
+        $("messages").append(panel);
+    }
+
+    askOtherServices();
+}
+
+
+// ACTIVATION AND ASSIGNMENT HISTORY
+
+async function history() {
+
+    step = "history";
+
+    clear();
+
+    say(
+        "Here are your locally saved employee records " +
+        "and healthcare assignments."
+    );
+
+    const result = await api("/api/history");
+
+    const members = result.members || [];
+
+    const assignments = result.assignments || [];
+
+    const panel = el(
+        "div",
+        "",
+        "panel"
+    );
+
+    panel.append(
+
+        el("h3", "Activated Members"),
+
+        el(
+            "p",
+            "Active members in recent records: " +
+            members.filter(
+                member => member.status === "active"
+            ).length
+        ),
+
+        table(
+
+            ["Corporate", "Employee ID", "Name", "Status"],
+
+            members.map(member => [
+
+                member.corporate,
+
+                member.employee_id,
+
+                member.employee_name,
+
+                member.status
+            ])
+        ),
+
+        el("h3", "Healthcare Assignments"),
+
+        table(
+
+            ["Corporate", "Employee ID", "Service"],
+
+            assignments.map(item => [
+
+                item.corporate,
+
+                item.employee_id,
+
+                item.service_name
+            ])
+        )
+    );
+
+    $("controls").append(panel);
+
+    backHome();
+}
+
+
+// END CONVERSATION
+
+function finishServices() {
+
+    step = "complete";
+
+    clear();
+
+    ctx = {};
+
+    say(
+        "Thank you for your cooperation!\n\n" +
+        "We appreciate your time and trust in Healzo.\n\n" +
+        "Wishing you a wonderful day ahead."
+    );
+
+    $("controls").append(
+
+        btn(
+            "Start New Conversation",
+            () => home(true),
+            "secondary"
+        )
+    );
+}
+
+
+// TEXT CHAT HANDLING
+
+$("composer").onsubmit = event => {
+
+    event.preventDefault();
+
+    action(async () => {
+
+        const query = $("query").value.trim();
+
+        if (!query) return;
+
+        $("query").value = "";
+
+        const lower = query.toLowerCase();
+
+        if (
+            step === "offerActivation" &&
+            /^yes[.!]?$/.test(lower)
+        ) {
+
+            say(query, "user");
+
+            activationReview();
+
+            return;
+        }
+
+        if (
+            (
+                step === "offerActivation" ||
+                step === "activationReview"
+            ) &&
+            /^later[.!]?$/.test(lower)
+        ) {
+
+            say(query, "user");
+
+            askOtherServices();
+
+            return;
+        }
+
+        if (
+            step === "activationReview" &&
+            /^activate[.!]?$/.test(lower)
+        ) {
+
+            await activateEmployees();
+
+            return;
+        }
+
+        if (
+            step === "offerOther" &&
+            /^yes[.!]?$/.test(lower)
+        ) {
+
+            say(query, "user");
+
+            otherServices();
+
+            return;
+        }
+
+        if (
+            step === "offerOther" &&
+            /^no[.!]?$/.test(lower)
+        ) {
+
+            say(query, "user");
+
+            finishServices();
+
+            return;
+        }
+
+        if (
+            step === "review" &&
+            /^yes[.!]?$/.test(lower)
+        ) {
+
+            await confirmAssignment();
+
+            return;
+        }
+
+        if (
+            step === "review" &&
+            /^no[.!]?$/.test(lower)
+        ) {
+
+            say(query, "user");
+
+            say("Assignment cancelled.");
+
+            askOtherServices();
+
+            return;
+        }
+
+        if (step === "corporates") {
+
+            const corporate = catalog.corporates.find(
+
+                name => name.toLowerCase() === lower
+            );
+
+            if (corporate) {
+
+                say(query, "user");
+
+                ctx.corporate = corporate;
+
+                reviewEmployees(ctx.draft);
+
+                return;
+            }
+        }
+
+        say(query, "user");
+
+        const reuse = Boolean(
+            ctx.draft && ctx.ids?.length && ctx.corporate
+        );
+
+        if (/history|assignments/.test(lower)) {
+
+            await history();
+
+            return;
+        }
+
+        const program = catalog.carePrograms.find(
+
+            item => lower.includes(
+                item.name.toLowerCase()
+            )
+        );
+
+        if (program) {
+
+            category(program, reuse);
+
+            return;
+        }
+
+        const response = await api(
+
+            "/api/help",
+
+            "POST",
+
+            { message: query }
+        );
+
+        if (response.topic === "upload") {
+
+            startUpload();
+
+        } else if (response.topic === "packages") {
+
+            packages(reuse);
+
+        } else if (response.topic === "programs") {
+
+            programs(reuse);
+
+        } else if (response.topic === "history") {
+
+            await history();
+
+        } else {
+
+            say(
+                "Please choose one of the available healthcare services."
+            );
+        }
+    });
+};
+
+
+// OPEN AND CLOSE CHATBOT
+
+function setOpen(open) {
+
+    $("widget").hidden = !open;
+
+    $("launchLabel").textContent = open
+
+        ? "Minimize Assistant"
+
+        : "Ask Healzo AI";
+
+    if (open) {
+        scroll();
+    }
+}
+
+function navigate(fn) {
+
+    setOpen(true);
+
+    return action(async () => {
+
+        if (!catalog) {
+
+            catalog = await api(
+                "/api/catalogue"
+            );
+        }
+
+        await fn();
+    });
+}
+
+$("launcher").onclick = () =>
+
+    setOpen($("widget").hidden);
+
+$("heroOpen").onclick = () =>
+
+    setOpen(true);
+
+$("close").onclick = () =>
+
+    setOpen(false);
+
+$("minimize").onclick = () =>
+
+    setOpen(false);
+
+$("newChat").onclick = () =>
+
+    navigate(() => home(true));
+
+$("navUpload").onclick = () =>
+
+    navigate(() => startUpload());
+
+$("navPackages").onclick = () =>
+
+    navigate(() => {
+
+        ctx = {};
+
+        packages(false);
+    });
+
+$("navPrograms").onclick = () =>
+
+    navigate(() => {
+
+        ctx = {};
+
+        programs(false);
+    });
+
+$("attach").onclick = () =>
+
+    navigate(() => startUpload(
+
+        ctx.service || null,
+
+        ctx.kind || "package"
+    ));
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "Escape") {
+
+            setOpen(false);
+        }
+    }
+);
+
+
+// INITIALIZE CHATBOT
+
+$("widget").hidden = true;
+
+action(async () => {
+
+    catalog = await api("/api/catalogue");
+
+    home(true);
+});
+
+</script>
+
+</body>
+</html>
